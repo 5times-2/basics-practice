@@ -122,3 +122,33 @@ class Solution:
 
         # 最後回傳 ans。
         return ans
+
+# ============================================================
+# Attempt 3
+# ============================================================
+# 延續 Attempt 2 的程式碼，將其簡化成更精簡的版本。
+# 發現自己其實不需要 a1 與 a2 這兩個變數。
+# 發現不需要檢查 nums[c] 是否為最後一個數字，直接設定 for c in range(len(nums) - 1) 即可免除最後一個數字的檢查。
+
+class Solution:
+    def findMissingRanges(self, nums: list[int], lower: int, upper: int) -> list[list[int]]:
+        ans = []
+
+        # Handle an empty list.
+        if len(nums) == 0:
+            return [[lower, upper]]
+
+        # Check the missing range before the first element.
+        if lower < nums[0]:
+            ans.append([lower, nums[0] - 1])
+
+        # Check missing ranges between adjacent elements.
+        for c in range(len(nums) - 1):
+            if nums[c + 1] - nums[c] > 1:
+                ans.append([nums[c] + 1, nums[c + 1] - 1])
+
+        # Check the missing range after the last element.
+        if nums[-1] < upper:
+            ans.append([nums[-1] + 1, upper])
+
+        return ans
